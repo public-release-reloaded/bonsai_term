@@ -4,13 +4,13 @@ open Async
 
 type common_app_fn :=
   dimensions:Geom.Dimensions.t Bonsai.t
-  -> local_ Bonsai.graph
+  -> Bonsai.graph
   -> view:View.t Bonsai.t * handler:(Event.t -> unit Effect.t) Bonsai.t
 
 type ('result, 'exit) app_with_exit_fn :=
   exit:('exit -> unit Effect.t)
   -> dimensions:Geom.Dimensions.t Bonsai.t
-  -> local_ Bonsai.graph
+  -> Bonsai.graph
   -> 'result Bonsai.t
 
 type 'ret common_start_args :=
@@ -84,7 +84,7 @@ module For_other_bonsais : sig
     -> handle_incoming:('result -> 'incoming -> unit Ui_effect.t)
     -> (exit:('exit -> unit Ui_effect.t)
         -> dimensions:Geom.Dimensions.t t
-        -> graph @ local
+        -> graph
         -> 'result t)
     -> ('result, 'exit, 'incoming) Driver.t Deferred.Or_error.t
 end

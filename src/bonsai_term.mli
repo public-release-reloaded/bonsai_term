@@ -68,7 +68,7 @@ module Mouse_reporting : sig
       button pressed. [All_mouse_events_except_hover] enables ordinary mouse events but
       disables hover events. [No_mouse_events] disables terminal mouse reporting, which is
       important for allowing terminal-native text selection. *)
-  val set_mouse_reporting : local_ Bonsai.graph -> (t -> unit Effect.t) Bonsai.t
+  val set_mouse_reporting : Bonsai.graph -> (t -> unit Effect.t) Bonsai.t
 end
 
 (** [start] is will run your app. The [unit Deferred.t] is determined when the user hits
@@ -119,7 +119,7 @@ val start
   -> ?target_frames_per_second:int
   -> ?for_mocking:Notty_async.For_mocking.t
   -> (dimensions:Dimensions.t Bonsai.t
-      -> local_ Bonsai.graph
+      -> Bonsai.graph
       -> view:View.t Bonsai.t * handler:(Event.t -> unit Effect.t) Bonsai.t)
   -> unit Async.Deferred.Or_error.t
 
@@ -142,7 +142,7 @@ val start_with_exit
   -> ?for_mocking:Notty_async.For_mocking.t
   -> (exit:('exit -> unit Effect.t)
       -> dimensions:Dimensions.t Bonsai.t
-      -> local_ Bonsai.graph
+      -> Bonsai.graph
       -> view:View.t Bonsai.t * handler:(Event.t -> unit Effect.t) Bonsai.t)
   -> 'exit Async.Deferred.Or_error.t
 
@@ -168,7 +168,7 @@ val start_with_driver
   -> handle_incoming:('result -> 'incoming -> unit Effect.t)
   -> (exit:('exit -> unit Effect.t)
       -> dimensions:Dimensions.t Bonsai.t
-      -> local_ Bonsai.graph
+      -> Bonsai.graph
       -> 'result Bonsai.t)
   -> ('result, 'exit, 'incoming) Driver.t Async.Deferred.Or_error.t
 
@@ -203,7 +203,7 @@ module Private : sig
   module For_testing : sig
     type common_app_fn :=
       dimensions:Dimensions.t Bonsai.t
-      -> local_ Bonsai.graph
+      -> Bonsai.graph
       -> view:View.t Bonsai.t * handler:(Event.t -> unit Effect.t) Bonsai.t
 
     val make_app_exit_on_ctrlc
@@ -225,14 +225,14 @@ module Private : sig
       -> handle_incoming:('result -> 'incoming -> unit Effect.t)
       -> (exit:('exit -> unit Effect.t)
           -> dimensions:Dimensions.t Bonsai.t
-          -> local_ Bonsai.graph
+          -> Bonsai.graph
           -> 'result Bonsai.t)
       -> (('result, 'exit, 'incoming) Driver.t -> 'a Deferred.Or_error.t)
       -> 'a Deferred.Or_error.t
 
     val register_mouse_reporting_for_mock_tests
-      :  (Bonsai.graph @ local -> 'a Bonsai.t)
-      -> Bonsai.graph @ local
+      :  (Bonsai.graph -> 'a Bonsai.t)
+      -> Bonsai.graph
       -> 'a Bonsai.t
   end
 end

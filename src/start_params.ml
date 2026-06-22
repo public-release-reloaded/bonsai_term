@@ -12,7 +12,7 @@ type ('result, 'exit, 'incoming, 'runtime_start_params) t =
   ; app :
       exit:('exit -> unit Effect.t)
       -> dimensions:Geom.Dimensions.t Bonsai.t
-      -> local_ Bonsai.graph
+      -> Bonsai.graph
       -> 'result Bonsai.t
   }
 

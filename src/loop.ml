@@ -154,7 +154,7 @@ let start_with_exit
 ;;
 
 let make_app_exit_on_ctrlc app =
-  let app ~exit ~dimensions (local_ graph) =
+  let app ~exit ~dimensions (graph) =
     let ~view, ~handler = app ~dimensions graph in
     let handler =
       let%arr.Bonsai handler in

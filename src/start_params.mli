@@ -12,7 +12,7 @@ type ('result, 'exit, 'incoming, 'runtime_start_params) t = private
   ; app :
       exit:('exit -> unit Effect.t)
       -> dimensions:Geom.Dimensions.t Bonsai.t
-      -> local_ Bonsai.graph
+      -> Bonsai.graph
       -> 'result Bonsai.t
   }
 
@@ -26,6 +26,6 @@ val create_exn
   -> app:
        (exit:('exit -> unit Effect.t)
         -> dimensions:Geom.Dimensions.t Bonsai.t
-        -> local_ Bonsai.graph
+        -> Bonsai.graph
         -> 'result Bonsai.t)
   -> ('result, 'exit, 'incoming, 'runtime_start_params) t

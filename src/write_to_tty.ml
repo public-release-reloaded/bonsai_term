@@ -24,7 +24,7 @@ let register term inside =
   Bonsai.Dynamic_scope.set variable value ~inside
 ;;
 
-let write_string_to_tty (local_ graph) = Bonsai.Dynamic_scope.lookup variable graph
+let write_string_to_tty (graph) = Bonsai.Dynamic_scope.lookup variable graph
 
 module For_mock_tests = struct
   let register

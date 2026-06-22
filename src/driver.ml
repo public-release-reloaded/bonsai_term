@@ -35,7 +35,7 @@ let create
   let dimensions_manager = State_management.For_dimensions.create ~term
   and exit_manager = State_management.For_exit.create () in
   let driver =
-    (fun (local_ graph) ->
+    (fun (graph) ->
       app
         ~exit:(fun exit -> State_management.For_exit.exit_effect exit_manager exit)
         ~dimensions:(State_management.For_dimensions.value dimensions_manager)
