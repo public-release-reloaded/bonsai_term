@@ -11,7 +11,7 @@ build: [
   ["dune" "build" "-p" name "-j" jobs]
 ]
 depends: [
-  "ocaml" {>= "5.1.0"}
+  "ocaml" {>= "5.5.0"}
   "async"
   "bonsai"
   "core"
@@ -21,7 +21,7 @@ depends: [
   "unboxed_datatypes"
   "virtual_dom"
   "dune"              {>= "3.17.0"}
-  "notty-community"   {= "0.2.4+ox"}
+  "notty-community" {>= "0.2.4"}
 ]
 available: arch != "x86_32"
 synopsis: "A library for building dynamic terminal apps, using bonsai"
