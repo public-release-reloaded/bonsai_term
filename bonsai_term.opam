@@ -12,15 +12,15 @@ build: [
 ]
 depends: [
   "ocaml" {>= "5.5.0"}
-  "async"
-  "bonsai"
-  "core"
-  "core_unix"
-  "notty_async"
-  "ppx_jane"
+  "async" {>= "v0.18~" & < "v0.19~"}
+  "bonsai" {>= "v0.18~" & < "v0.19~"}
+  "core" {>= "v0.18~" & < "v0.19~"}
+  "core_unix" {>= "v0.18~" & < "v0.19~"}
+  "notty_async" {>= "v0.18~" & < "v0.19~"}
+  "ppx_jane" {>= "v0.18~" & < "v0.19~"}
   "unboxed_datatypes"
-  "virtual_dom"
-  "dune"              {>= "3.17.0"}
+  "virtual_dom" {>= "v0.18~" & < "v0.19~"}
+  "dune" {>= "3.17.0"}
   "notty-community" {>= "0.2.4"}
 ]
 available: arch != "x86_32"
